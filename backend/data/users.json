@@ -1,0 +1,28 @@
+{
+  "users": [
+    {
+      "id": "a8f8822d-f0bd-4c7d-9169-da6b22b07243",
+      "username": "Roger",
+      "pin_hash": "c69a7c75d35223e67776be7fa96e82af8b4289367bf6f0ea2b312c3a3da3ede6",
+      "balance": 988,
+      "is_admin": true,
+      "created_at": "2025-08-17T18:53:11.408772+00:00"
+    },
+    {
+      "id": "31dd25bd-7a41-4f75-87f4-6e4f8f14fd44",
+      "username": "sancho",
+      "pin_hash": "c69a7c75d35223e67776be7fa96e82af8b4289367bf6f0ea2b312c3a3da3ede6",
+      "balance": 967,
+      "is_admin": false,
+      "created_at": "2025-08-17T18:57:04.023337+00:00"
+    },
+    {
+      "id": "ac336ba6-03fc-4b82-b531-e3734cd40a50",
+      "username": "RogOnPhone",
+      "pin_hash": "0f4baa7db883c0a6800db923cae9cd7ed86df70edca0f89abaa4779157b27b91",
+      "balance": 984,
+      "is_admin": false,
+      "created_at": "2025-08-17T19:08:56.934203+00:00"
+    }
+  ]
+}

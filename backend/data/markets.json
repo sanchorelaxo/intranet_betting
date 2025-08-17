@@ -1,0 +1,86 @@
+{
+  "markets": [
+    {
+      "id": 1,
+      "title": "Will Jeff fuck up tomorrow",
+      "description": "any fuckup will do",
+      "outcomes": [
+        "yes",
+        "no"
+      ],
+      "created_by": "a8f8822d-f0bd-4c7d-9169-da6b22b07243",
+      "created_at": "2025-08-17T18:53:53.999451+00:00",
+      "close_at": "2025-08-24T18:53:00.000Z",
+      "status": "open",
+      "pools": {
+        "yes": 26,
+        "no": 13
+      },
+      "bets": [
+        {
+          "bet_id": "1-1",
+          "user_id": "a8f8822d-f0bd-4c7d-9169-da6b22b07243",
+          "outcome": "yes",
+          "amount": 12,
+          "placed_at": "2025-08-17T18:56:32.911055+00:00",
+          "payout": null
+        },
+        {
+          "bet_id": "1-2",
+          "user_id": "31dd25bd-7a41-4f75-87f4-6e4f8f14fd44",
+          "outcome": "no",
+          "amount": 13,
+          "placed_at": "2025-08-17T18:57:17.065419+00:00",
+          "payout": null
+        },
+        {
+          "bet_id": "1-3",
+          "user_id": "ac336ba6-03fc-4b82-b531-e3734cd40a50",
+          "outcome": "yes",
+          "amount": 14,
+          "placed_at": "2025-08-17T19:09:12.595079+00:00",
+          "payout": null
+        }
+      ],
+      "votes": [],
+      "resolved": null
+    },
+    {
+      "id": 2,
+      "title": "Will we return from Rideau Lakes trip before 6pm",
+      "description": "a dan&gord bet",
+      "outcomes": [
+        "Yes",
+        "No"
+      ],
+      "created_by": "31dd25bd-7a41-4f75-87f4-6e4f8f14fd44",
+      "created_at": "2025-08-17T19:00:05.502435+00:00",
+      "close_at": "2025-08-18T21:00:00.000Z",
+      "status": "open",
+      "pools": {
+        "Yes": 2,
+        "No": 20
+      },
+      "bets": [
+        {
+          "bet_id": "2-1",
+          "user_id": "31dd25bd-7a41-4f75-87f4-6e4f8f14fd44",
+          "outcome": "No",
+          "amount": 20,
+          "placed_at": "2025-08-17T19:01:19.670437+00:00",
+          "payout": null
+        },
+        {
+          "bet_id": "2-2",
+          "user_id": "ac336ba6-03fc-4b82-b531-e3734cd40a50",
+          "outcome": "Yes",
+          "amount": 2,
+          "placed_at": "2025-08-17T19:09:29.026699+00:00",
+          "payout": null
+        }
+      ],
+      "votes": [],
+      "resolved": null
+    }
+  ]
+}

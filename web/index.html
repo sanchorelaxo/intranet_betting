@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0d6efd">
+  <meta name="description" content="Local prediction markets on your network">
+  <link rel="manifest" href="/web/manifest.json">
+  <link rel="icon" href="data:;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABhSURBVDhP7cxBCsAgDETR2P1Pu/9lCwVBFE0q1ML8MMh7QwKZzF6W5V/XdW7bPvf9nMdxzvM853Vd877veV3XvK5rHscx933/3fZ9n9u2zW3b5rquc13X3w+8A4pZqkQ6XK6nAAAAAElFTkSuQmCC" type="image/x-icon">
+  <link rel="icon" href="/web/icon-192x192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/web/icon-192x192.png">
+  <title>Local Polymarket</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/web/styles.css" />
+  <script src="/web/app.js" defer></script>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Local Polymarket</a>
+      <div class="d-flex">
+        <span id="whoami" class="navbar-text me-3"></span>
+        <button class="btn btn-outline-light btn-sm" id="logoutBtn" style="display:none;">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-3">
+    <div class="row g-3">
+      <div class="col-12 col-lg-4">
+        <div class="card shadow-sm">
+          <div class="card-header">Register / Login</div>
+          <div class="card-body">
+            <div class="mb-2">
+              <label class="form-label">Username</label>
+              <input type="text" id="username" class="form-control" placeholder="e.g. alice" />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">PIN</label>
+              <input type="password" id="pin" class="form-control" placeholder="4+ digits" />
+            </div>
+            <div class="d-flex gap-2">
+              <button id="registerBtn" class="btn btn-primary">Register</button>
+              <button id="loginBtn" class="btn btn-secondary">Login</button>
+            </div>
+            <div id="authMsg" class="small mt-2 text-muted"></div>
+            <hr/>
+            <div>
+              <div><strong>Balance:</strong> <span id="balance">-</span></div>
+              <div><strong>Role:</strong> <span id="role">-</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mt-3">
+          <div class="card-header">Create Market</div>
+          <div class="card-body">
+            <div class="mb-2">
+              <label class="form-label">Title</label>
+              <input id="m_title" class="form-control" placeholder="Will it rain tomorrow?" />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Description</label>
+              <textarea id="m_desc" class="form-control" rows="2"></textarea>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Outcomes (comma separated)</label>
+              <input id="m_outcomes" class="form-control" placeholder="Yes,No" />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Close time (optional, local)</label>
+              <input id="m_close" type="datetime-local" class="form-control" />
+            </div>
+            <button id="createMarketBtn" class="btn btn-success">Create Market</button>
+            <div id="createMsg" class="small mt-2 text-muted"></div>
+          </div>
+        </div>
+
+        <!-- Betting Central -->
+        <div class="card mb-4" id="adminCard">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span>Betting Central</span>
+            <button id="refreshSummary" class="btn btn-sm btn-outline-primary">Refresh</button>
+          </div>
+          <div class="card-body">
+            <div id="summaryData">
+              <p><strong>Total Bets:</strong> <span id="totalBets">0</span></p>
+              <p><strong>Total Collected:</strong> <span id="totalCollected">0</span></p>
+              <p><strong>Collection Rate:</strong> <span id="collectionRate">0%</span></p>
+              
+              <h6>Collection by User</h6>
+              <div id="userCollectionData"></div>
+              
+              <h6 class="mt-3">Markets</h6>
+              <div id="marketBetData"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="m-0">Markets</h5>
+          <button id="refreshMarketsBtn" class="btn btn-outline-secondary btn-sm">Refresh</button>
+        </div>
+        <div id="markets"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Register service worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/web/sw.js')
+          .then(registration => {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(err => {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+</body>
+</html>
